@@ -1427,14 +1427,7 @@ function maybeShowRituelles() {
   setTimeout(() => openPopup('announce'), 500);
 }
 
-// Show the Peace concert promo once per visit, after the intro settles;
-// the new-release announcement follows once that one is closed (see closePopup above).
-if (!sessionStorage.getItem('announce-concert-seen')) {
-  sessionStorage.setItem('announce-concert-seen', '1');
-  setTimeout(() => openPopup('concert'), 1600);
-} else {
-  setTimeout(maybeShowRituelles, 1600);
-}
+setTimeout(maybeShowRituelles, 1600);
 
 document.querySelectorAll('.top-nav-item[data-popup]').forEach(el => {
   el.addEventListener('click', () => openPopup(el.dataset.popup));
